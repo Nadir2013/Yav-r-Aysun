@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yavər & Aysun — Xatirə Arxivi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #232736 0%, #0b0c10 70%, #06070a 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px 32px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .particles {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      bottom: -10px;
+      background: radial-gradient(circle, #ffe88a 0%, rgba(212, 175, 55, 0) 70%);
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.4; }
+      100% { transform: translateY(-105vh) scale(0.5); opacity: 0; }
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .header { text-align: center; margin-bottom: 30px; }
+    .subtitle-top {
+      font-size: 0.78rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #d4af37;
+      margin-bottom: 6px;
+      opacity: 0.9;
+    }
+    .header h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      font-weight: 400;
+      background: linear-gradient(135deg, #fff6b3 0%, #ffd700 45%, #c59b27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.4));
+      letter-spacing: 2px;
+      line-height: 1.15;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 8px 0 12px;
+      color: #d4af37;
+      font-size: 1rem;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      height: 1px;
+      width: 90px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+    .header p { font-size: 0.92rem; color: #94a3b8; font-weight: 300; letter-spacing: 0.4px; }
+    .now-playing {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #fde68a;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      background: #ffd700;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #ffd700;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .player-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      margin-bottom: 32px;
+      position: relative;
+    }
+    iframe { width: 100%; height: 100%; border: none; }
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 500px;
+    }
+    .tab-btn {
+      width: 100%;
+      padding: 16px 22px;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(24, 28, 40, 0.75);
+      backdrop-filter: blur(8px);
+      color: #e2e8f0;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+    .tab-info { display: flex; flex-direction: column; gap: 4px; }
+    .tab-name { font-size: 1.02rem; font-weight: 600; letter-spacing: 0.3px; }
+    .tab-meta { font-size: 0.78rem; color: #94a3b8; font-weight: 400; }
+    .tab-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.12);
+      color: #ffd700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: 0.25s;
+    }
+    .tab-btn:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: rgba(212, 175, 55, 0.55);
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #d4af37 0%, #a67c00 100%);
+      border-color: #ffe57f;
+      color: #0b0c10;
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+    }
+    .tab-btn.active .tab-meta { color: rgba(11, 12, 16, 0.8); }
+    .tab-btn.active .tab-icon { background: rgba(11, 12, 16, 0.18); color: #0b0c10; }
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      letter-spacing: 0.5px;
+    }
+    footer span { color: #d4af37; }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 3.2rem; }
+      .divider::before, .divider::after { width: 55px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="container">
+    <div class="header">
+      <div class="subtitle-top">Xüsusi Video Arxivi</div>
+      <h1>Yavər &amp; Aysun</h1>
+      <div class="divider">✦</div>
+      <p>Ən gözəl xatirələrin toplandığı özəl səhifə</p>
+    </div>
+
+    <div class="now-playing">
+      <span class="dot"></span>
+      <span id="nowPlayingText">İndi izlənilir: 1-ci Hissə</span>
+    </div>
+
+    <div class="player-wrap" id="playerBox">
+      <iframe id="player"
+        src="https://www.youtube-nocookie.com/embed/HvXgnVWvCzQ?rel=0"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="section-title">Hissələri Seçin</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="changeVideo('HvXgnVWvCzQ', '1-ci Hissə', this)">
+        <div class="tab-info">
+          <span class="tab-name">1-ci Hissə</span>
+          <span class="tab-meta">Müddət: 1:23:46</span>
+        </div>
+        <div class="tab-icon">▶</div>
+      </button>
+
+      <button class="tab-btn" onclick="changeVideo('ilZQ0AR7Rgc', '2-ci Hissə', this)">
+        <div class="tab-info">
+          <span class="tab-name">2-ci Hissə</span>
+          <span class="tab-meta">YouTube Arxivi</span>
+        </div>
+        <div class="tab-icon">▶</div>
+      </button>
+
+      <button class="tab-btn" onclick="changeVideo('EdWbp6n_EvA', '3-cü Hissə', this)">
+        <div class="tab-info">
+          <span class="tab-name">3-cü Hissə</span>
+          <span class="tab-meta">YouTube Arxivi</span>
+        </div>
+        <div class="tab-icon">▶</div>
+      </button>
+    </div>
+
+    <footer>
+      <span>✦</span> Yavər &amp; Aysun üçün xüsusi olaraq hazırlandı <span>✦</span>
+    </footer>
+  </div>
+
+  <script>
+    function changeVideo(id, title, btn) {
+      document.getElementById('player').src = `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+      document.getElementById('nowPlayingText').textContent = `İndi izlənilir: ${title}`;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('playerBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 6 + 3;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      particlesContainer.appendChild(p);
+    }
+  </script>
+</body>
+</html>
